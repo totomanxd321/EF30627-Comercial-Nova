@@ -1,0 +1,6 @@
+*.mdf
+*.ldf
+*.bak
+*.trn
+.env
+privado/
