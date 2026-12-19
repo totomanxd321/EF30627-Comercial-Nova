@@ -1,0 +1,7 @@
+
+nombre   stock unidades_vendidas inventario_inicial_inferido
+------   ----- ----------------- ---------------------------
+Agenda      46                 1                          47
+Cuaderno    94                 2                          96
+
+

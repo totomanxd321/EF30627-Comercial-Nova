@@ -1,0 +1,68 @@
+SQL Server LocalDB 15.00.4382 | Nova_94155691e5 | 2026-12-19 00:01:20Z
+=== 01_modelo.sql ===
+name | state_desc | recovery_model_desc
+Nova_94155691e5 | ONLINE | FULL
+usuario | puede_borrar
+Prueba | 0
+borrado_denegado
+229
+duplicado | stock_tras_rollback
+2627 | 98
+=== 02_copias.sql ===
+id | cliente | producto | cantidad | precio | importe
+101 | Libreria Sol | Cuaderno | 2 | 12.50 | 25.00
+102 | Tienda Norte | Agenda | 3 | 30.00 | 90.00
+103 | Libreria Sol | Agenda | 1 | 30.00 | 30.00
+104 | Tienda Norte | Cuaderno | 4 | 12.50 | 50.00
+etapa | ventas | soles
+ANTES | 4 | 195.00
+id | stock
+1 | 94
+2 | 46
+=== 03_incidente_restauracion.sql ===
+corte_seguro | inicio_error
+2026-12-18 21:01:21.613 | 2026-12-18 21:01:22.617
+etapa | ventas | soles
+INCIDENTE | 2 | 55.00
+tipo | first_lsn | last_lsn | base_lsn | checksum_ok
+D | 37000000060000001 | 37000000062400001 | 0 | True
+I | 37000000070400001 | 37000000072800001 | 37000000060000001 | True
+I | 37000000078400001 | 37000000080800001 | 37000000060000001 | True
+L | 37000000060000001 | 37000000081600001 | 37000000060000001 | True
+L | 37000000081600001 | 37000000085600001 | 37000000060000001 | True
+backup_set_id | differential_base_lsn
+2012 | 37000000060000001
+2013 | 37000000060000001
+verificacion
+5 archivos verificados
+=== 04_validacion.sql ===
+name | state_desc | recovery_model_desc
+Nova_94155691e5 | ONLINE | FULL
+Nova_94155691e5_Rec | ONLINE | FULL
+etapa | ventas | soles
+DESPUES | 4 | 195.00
+id | cliente | producto | cantidad | precio | importe
+101 | Libreria Sol | Cuaderno | 2 | 12.50 | 25.00
+102 | Tienda Norte | Agenda | 3 | 30.00 | 90.00
+103 | Libreria Sol | Agenda | 1 | 30.00 | 30.00
+104 | Tienda Norte | Cuaderno | 4 | 12.50 | 50.00
+id | stock
+1 | 94
+2 | 46
+conciliacion
+Sin diferencias en las tres tablas, en ambos sentidos
+ventas_visibles | puede_borrar
+4 | 0
+=== 05_reapertura.sql ===
+rechazo_por_stock
+51001
+ventas_prueba | total_prueba
+5 | 207.50
+resultado | ventas_finales | cierre
+Caja operativa | 4 | 195.00
+base.bak | 3133440 bytes
+cambios.bak | 1036288 bytes
+previa.bak | 905216 bytes
+registro1.trn | 176128 bytes
+registro2.trn | 110592 bytes
+FIN | Todas las comprobaciones superadas
