@@ -1,0 +1,15 @@
+BACKUP DATABASE [LABNOVA] TO DISK=N'CARPETA\base.bak' WITH CHECKSUM;
+BACKUP DATABASE [LABNOVA] TO DISK=N'CARPETA\previa.bak' WITH DIFFERENTIAL,CHECKSUM;
+EXEC dbo.Vender 102,2,2,3;
+BACKUP DATABASE [LABNOVA] TO DISK=N'CARPETA\cambios.bak' WITH DIFFERENTIAL,CHECKSUM;
+EXEC dbo.Vender 103,1,2,1;
+BACKUP LOG [LABNOVA] TO DISK=N'CARPETA\registro1.trn' WITH CHECKSUM;
+EXEC dbo.Vender 104,2,1,4;
+SELECT * INTO #ventas FROM dbo.Venta;
+SELECT * INTO #productos FROM dbo.Producto;
+SELECT * INTO #clientes FROM dbo.Cliente;
+SELECT * FROM dbo.Resumen ORDER BY id;
+SELECT 'ANTES' etapa,COUNT(*) ventas,SUM(importe) soles FROM dbo.Resumen;
+SELECT id,stock FROM dbo.Producto ORDER BY id;
+GO
+
