@@ -1,5 +1,7 @@
 # Sustentación de Comercial Nova
 
+**Video público de YouTube:** [https://youtu.be/JsnuIQYQYZQ](https://youtu.be/JsnuIQYQYZQ)
+
 Demostración individual de ocho minutos. Abrir las dos bases de la misma ejecución y explicar cada decisión con los resultados del motor.
 
 ## 1 · ¿Por qué puede fallar el cierre si la base sigue disponible? · 0–2 min

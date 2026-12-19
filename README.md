@@ -1,5 +1,7 @@
 # EF 30627 · Recuperación de ventas de Comercial Nova
 
+**Video público de YouTube:** [https://youtu.be/JsnuIQYQYZQ](https://youtu.be/JsnuIQYQYZQ)
+
 **ISIL · Programación Avanzada de Base de Datos · 202620 · Sesión 16 · 40 %**
 
 **Trabajo individual · Anthony Fernando Alcantara Valencia**
